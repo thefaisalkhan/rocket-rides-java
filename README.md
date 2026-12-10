@@ -5,7 +5,7 @@ A Java / Spring Boot rebuild of the design in Brandur Leach's
 Retrying `POST /rides` with the same `Idempotency-Key` never creates a second ride and never charges the card twice,
 even when the server crashes halfway through, two identical requests race, or the payment provider fails.
 
-The design and the Rocket Rides example are Brandur's. This repo is a Java implementation of it, built with Claude (AI pair programmer) as a learning project; I studied it and extended it.
+The design and the Rocket Rides example are Brandur's. This repo is a Java implementation of it, built as a learning project to understand the pattern.
 The payment provider is a fake that behaves like Stripe's idempotency; no real money or Stripe account is involved.
 
 ## How it works

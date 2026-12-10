@@ -2,7 +2,7 @@
 
 ## LinkedIn
 
-I studied Brandur's "Rocket Rides" idempotency-key article, then built a Java + Spring Boot version with Claude as my pair programmer and tried hard to break it.
+I studied Brandur's "Rocket Rides" idempotency-key article, then implemented it in Java + Spring Boot and tried hard to break it.
 
 The problem: a client retries a "create ride and charge the card" request. The server must never charge twice, even if it crashes mid-request.
 
@@ -23,7 +23,7 @@ Design credit: Brandur Leach, brandur.org/idempotency-keys
 
 ## X thread
 
-1/ Retries are normal in distributed systems. Charging a card twice is not. I built Brandur's idempotency-key design in Java + Postgres (pairing with Claude) and tried to break it. Thread:
+1/ Retries are normal in distributed systems. Charging a card twice is not. I implemented Brandur's idempotency-key design in Java + Postgres and tried to break it. Thread:
 
 2/ The idea: a request is a state machine: started -> ride_created -> charge_created -> finished. Each step commits its work AND the next state in one transaction. A retry resumes, it never repeats.
 
