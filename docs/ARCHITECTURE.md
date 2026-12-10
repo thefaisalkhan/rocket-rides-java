@@ -132,7 +132,3 @@ Rules:
 - **Outbox at scale:** replace polling with `FOR UPDATE SKIP LOCKED` workers or CDC (Debezium) to Kafka.
 - **Observability:** metrics for replays, 409 rate, lock-timeout recoveries, outbox lag.
 - **Real provider:** key TTLs and error semantics differ; contract-test against the real API.
-
-## 8. Interview one-liner
-
-"Treat the request as a state machine persisted in Postgres. Every step commits its work and its next state atomically, external calls carry their own idempotency key, and side effects go through an outbox. A retry resumes; it never repeats."
