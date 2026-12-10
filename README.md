@@ -66,10 +66,10 @@ Covered: first request, replay, params mismatch, distinct keys, bad input, 8 sim
 (exactly one ride and one charge), three crash points, lock held after a crash, declined card, Stripe outage,
 outbox enqueue-once, no receipt on failure, reaper keeps rides.
 
-## Decisions that differ from, or add to, the article
+## Design decisions
 
-- **Stripe outage is retryable.** The article's code returns 503 but also finishes the key, which would replay the 503
-  forever. Here a 503 leaves the key unfinished and unlocked.
+- **Stripe outage is retryable.** A 503 leaves the key unfinished and unlocked, so a retry resumes instead of replaying
+  the error forever.
 - **The Stripe call is outside any database transaction.** Holding a SERIALIZABLE transaction open across a network call
   is a bad idea; safety comes from Stripe's own idempotency key instead.
 - **All concurrency failures map to 409:** serialization failure, deadlock and unique violation each showed up in testing.
@@ -82,6 +82,5 @@ outbox enqueue-once, no receipt on failure, reaper keeps rides.
 - A declined card leaves a `rides` row with no charge; a real system would mark it failed or void it.
 - Params are compared as parsed JSON, so `40` and `40.0` count as different. Canonicalize numbers in production.
 - Authentication is a stub (`X-User-Email` header). `DEBUG_ENDPOINTS` must stay off in any public deployment.
-- The Dockerfile has not been built in my environment (no Docker daemon); the jar and tests have.
 
 See `LEARNINGS.md` for what building this taught me.

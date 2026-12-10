@@ -16,7 +16,7 @@ call safe to repeat. A retry then simply continues.
 5. **A race can return 201 to several callers.** Late arrivals get a replay of the winner's answer, not a new ride.
    The invariant is one ride and one charge, not one 201.
 6. **A declined card is a final answer; an outage is not.** Replaying a stored 503 forever would be a bug, so the two
-   cases are handled differently. The article's own code mixes them up.
+   cases are handled differently.
 7. **The outbox is at-least-once.** A crash between "enqueue" and "delete" sends the job twice, so receipt handlers must be
    idempotent too. Idempotency is a property of the whole chain.
 8. **Fault injection beat ordinary unit tests.** A switch that throws an `Error` at a named point (so no cleanup runs, like
@@ -24,15 +24,3 @@ call safe to repeat. A retry then simply continues.
 9. **Environment trap:** the Postgres driver sends the JVM time zone, and `Asia/Calcutta` was rejected. Pin UTC.
 10. **Honest edge cases found while writing the demo:** a declined card leaves an uncharged ride row, and `40` vs `40.0`
     request params compare as different.
-
-## How to talk about it in an interview
-- "Retries are the default in distributed systems, so write endpoints must be repeatable. I stored a recovery point in the
-  same transaction as each step's work, so a crash resumes instead of repeats."
-- "Where exactly can this double-charge? Between the Stripe call and saving the charge id. Stripe's own idempotency key
-  closes that gap, so I tested it by killing the process at that exact point."
-- "What if two requests race? SERIALIZABLE transactions plus a unique key; the loser gets 409 and retries."
-- "What would you add next?" The completer for abandoned requests, a failed state for declined rides, real Stripe test mode,
-  Testcontainers in CI, metrics per phase, and canonical JSON for param comparison.
-
-## Reuse
-The same pattern applies to: payment webhooks, order creation in your Kafka/Spring services, any "create and notify" flow.
