@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: rides
+      POSTGRES_PASSWORD: rides
+      POSTGRES_DB: rides
+    ports: ["5432:5432"]
+  app:
+    build: .
+    depends_on: [db]
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/rides
+    ports: ["8080:8080"]
