@@ -10,6 +10,8 @@ The payment provider is a fake that behaves like Stripe's idempotency; no real m
 
 ## How it works
 
+Full system-design write-up (requirements, architecture, data model, failure modes, trade-offs): [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
 A request is a forward-only state machine. Every step commits its database work **and** the next recovery point in
 one SERIALIZABLE transaction, so a retry resumes exactly where the last attempt stopped.
 
