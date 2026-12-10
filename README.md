@@ -55,6 +55,8 @@ curl -i -X POST localhost:8080/rides \
 
 ## Tests
 
+![15 tests passing](docs/mvn-test-15-passing.png)
+
 `RocketRidesTest` runs the real app over HTTP against a real Postgres, with a fault injector that "kills" the process
 at named points (after the ride is created, after Stripe charges, after the charge is recorded).
 
